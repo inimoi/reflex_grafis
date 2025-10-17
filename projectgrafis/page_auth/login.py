@@ -1,6 +1,6 @@
 import reflex as rx
 
-from ..routes.routes import Routes
+from ..navigation.routes import Routes
 from ..utils import utils
 
 
