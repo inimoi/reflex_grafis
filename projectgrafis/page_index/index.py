@@ -2,7 +2,7 @@ import reflex as rx
 
 from ..navigation.routes import Routes
 from ..utils import utils
-
+from ..layouts import base_layout
 
 rx.page( route=Routes.INDEX, 
         title=utils.index_title,
@@ -12,17 +12,22 @@ rx.page( route=Routes.INDEX,
         )    
 def index() -> rx.Component:
     # Welcome Page (Index)
-    return rx.container(
-        rx.color_mode.button(position="top-right"),
-        rx.vstack(
-            rx.heading("Project Grafis! ☢️", size="9"),
-            rx.text(
-                "Página index (home) 👤",
+    my_child = rx.fragment(
+            rx.container(
+                rx.color_mode.button(position="top-right"),
+                rx.vstack(
+                    rx.heading("Project Grafis! ☢️", size="9"),
+                    rx.text(
+                        "Página index (home) 👤",
+                        
+                    ),
                 
-            ),
-          
-            spacing="5",
-            justify="center",
-            min_height="85vh",
-        ),
-    )
+                    spacing="5",
+                    justify="center",
+                    min_height="85vh",
+                ),
+            )
+        )
+    return base_layout(my_child)
+        
+    

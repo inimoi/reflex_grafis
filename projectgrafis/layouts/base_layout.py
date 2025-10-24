@@ -1,14 +1,18 @@
 import reflex as rx
 
+from ..ui import navbar, footer
 
 
-def base_layout(*args, **kwargs) -> rx.Component:
-    return rx.container(
-        
-        rx.fragment( 
-            *args, 
-            **kwargs,
-        ),
-        
-        id='my-base-container'
-    )
+def base_layout(children: rx.Component) -> rx.Component:
+    return rx.fragment(
+            navbar(),
+            rx.container(
+            
+                rx.fragment( 
+                children,
+                
+                ),
+                footer(),
+                            
+            ),
+        )
